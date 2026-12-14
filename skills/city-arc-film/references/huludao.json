@@ -1,0 +1,321 @@
+{
+  "title": "山海之间，葫芦岛",
+  "audio": "../assets/huludao-20s.wav",
+  "shots": [
+    {
+      "image": "images/01.png",
+      "frames": 35,
+      "cn": "塔山 · 英烈",
+      "en": "TASHAN · FALLEN HEROES",
+      "tone": "ivory",
+      "effect": "memorial",
+      "seed": 7,
+      "zoom": 0.04
+    },
+    {
+      "image": "images/02.png",
+      "frames": 32,
+      "cn": "绥中 · 梨花",
+      "en": "SUIZHONG · PEAR BLOSSOMS",
+      "tone": "ivory",
+      "effect": "dew",
+      "seed": 4,
+      "zoom": 0.027
+    },
+    {
+      "image": "images/03.png",
+      "frames": 31,
+      "cn": "灵山 · 古寺",
+      "en": "LINGSHAN · ANCIENT TEMPLE",
+      "tone": "ivory",
+      "effect": "bronze",
+      "seed": 2,
+      "zoom": 0.028
+    },
+    {
+      "image": "images/04.png",
+      "frames": 17,
+      "cn": "龙回头 · 海岸",
+      "en": "LONGHUITOU · COAST",
+      "tone": "shadow",
+      "effect": "coast-left",
+      "seed": 1,
+      "zoom": 0.014
+    },
+    {
+      "image": "images/05.png",
+      "frames": 14,
+      "cn": "首山 · 云海",
+      "en": "SHOUSHAN · SEA OF CLOUDS",
+      "tone": "ink",
+      "effect": "fog",
+      "seed": 3
+    },
+    {
+      "image": "images/06.png",
+      "frames": 16,
+      "cn": "六股河 · 晨雾",
+      "en": "LIUGU RIVER · MORNING MIST",
+      "tone": "ink",
+      "effect": "river",
+      "seed": 16
+    },
+    {
+      "image": "images/07.png",
+      "frames": 16,
+      "cn": "绥中 · 白梨",
+      "en": "SUIZHONG · WHITE PEAR",
+      "tone": "inkEN",
+      "effect": "specks",
+      "seed": 19
+    },
+    {
+      "image": "images/08.png",
+      "frames": 9,
+      "cn": "绥中 · 苹果",
+      "en": "SUIZHONG · APPLE",
+      "tone": "ivory",
+      "effect": "specks",
+      "seed": 20
+    },
+    {
+      "image": "images/09.png",
+      "frames": 11,
+      "cn": "辽西 · 秋色",
+      "en": "WESTERN LIAONING · AUTUMN",
+      "tone": "ink",
+      "effect": "specks",
+      "seed": 29
+    },
+    {
+      "image": "images/10.png",
+      "frames": 13,
+      "cn": "兴城 · 红海栈道",
+      "en": "XINGCHENG · RED BEACH BOARDWALK",
+      "tone": "shadow",
+      "effect": "sea-center",
+      "seed": 17
+    },
+    {
+      "image": "images/11.png",
+      "frames": 15,
+      "cn": "葫芦岛 · 车站",
+      "en": "HULUDAO · RAILWAY STATION",
+      "tone": "ivory",
+      "effect": "sunset",
+      "seed": 6
+    },
+    {
+      "image": "images/12.png",
+      "frames": 16,
+      "cn": "九门口 · 水上长城",
+      "en": "JIUMENKOU · GREAT WALL OVER WATER",
+      "tone": "ink",
+      "effect": "lake",
+      "seed": 12
+    },
+    {
+      "image": "images/13.png",
+      "frames": 20,
+      "cn": "建昌 · 龙潭大峡谷",
+      "en": "JIANCHANG · LONGTAN GRAND CANYON",
+      "tone": "ivory",
+      "effect": "gorge",
+      "seed": 13
+    },
+    {
+      "image": "images/14.png",
+      "frames": 12,
+      "cn": "绥中 · 长城",
+      "en": "SUIZHONG · GREAT WALL",
+      "tone": "ivory",
+      "effect": "dust",
+      "seed": 15
+    },
+    {
+      "image": "images/15.png",
+      "frames": 12,
+      "cn": "葫芦古镇 · 暮色",
+      "en": "HULU ANCIENT TOWN · DUSK",
+      "tone": "ivory",
+      "effect": "dust",
+      "seed": 8
+    },
+    {
+      "image": "images/16.png",
+      "frames": 14,
+      "cn": "兴城 · 古城",
+      "en": "XINGCHENG · OLD CITY",
+      "tone": "ivory",
+      "effect": "dust",
+      "seed": 9
+    },
+    {
+      "image": "images/17.png",
+      "frames": 11,
+      "cn": "辽西 · 皮影戏",
+      "en": "WESTERN LIAONING · SHADOW PLAY",
+      "tone": "ink",
+      "effect": "dust",
+      "seed": 27
+    },
+    {
+      "image": "images/18.png",
+      "frames": 12,
+      "cn": "辽西 · 剪纸",
+      "en": "WESTERN LIAONING · PAPER CUTTING",
+      "tone": "ink",
+      "effect": "dust",
+      "seed": 11
+    },
+    {
+      "image": "images/19.png",
+      "frames": 11,
+      "cn": "葫芦 · 烙画",
+      "en": "GOURD · PYROGRAPHY",
+      "tone": "ivory",
+      "effect": "smoke",
+      "seed": 14
+    },
+    {
+      "image": "images/20.png",
+      "frames": 15,
+      "cn": "虹螺岘 · 干豆腐",
+      "en": "HONGLUOXIAN · TOFU SHEETS",
+      "tone": "ivory",
+      "effect": "steam",
+      "seed": 21
+    },
+    {
+      "image": "images/21.png",
+      "frames": 14,
+      "cn": "红崖子 · 花生",
+      "en": "HONGYAZI · PEANUTS",
+      "tone": "ivory",
+      "effect": "specks",
+      "seed": 22
+    },
+    {
+      "image": "images/22.png",
+      "frames": 9,
+      "cn": "海味 · 鲅鱼饺子",
+      "en": "SEAFOOD · MACKEREL DUMPLINGS",
+      "tone": "ivory",
+      "effect": "steam",
+      "seed": 23
+    },
+    {
+      "image": "images/23.png",
+      "frames": 10,
+      "cn": "小坞 · 渔港",
+      "en": "XIAOWU · FISHING HARBOR",
+      "tone": "ink",
+      "effect": "golden-water",
+      "seed": 18
+    },
+    {
+      "image": "images/24.png",
+      "frames": 10,
+      "cn": "海味 · 花盖蟹",
+      "en": "SEAFOOD · SHORE CRAB",
+      "tone": "ivory",
+      "effect": "steam",
+      "seed": 24
+    },
+    {
+      "image": "images/25.png",
+      "frames": 14,
+      "cn": "海味 · 皮皮虾",
+      "en": "SEAFOOD · MANTIS SHRIMP",
+      "tone": "ivory",
+      "effect": "specks",
+      "seed": 25
+    },
+    {
+      "image": "images/26.png",
+      "frames": 10,
+      "cn": "东北 · 锅包肉",
+      "en": "NORTHEAST CHINA · GUO BAO ROU",
+      "tone": "ivory",
+      "effect": "steam",
+      "seed": 26
+    },
+    {
+      "image": "images/27.png",
+      "frames": 11,
+      "cn": "望海寺 · 海滨",
+      "en": "WANGHAISI · SEASHORE",
+      "tone": "ink",
+      "effect": "rocks",
+      "seed": 30
+    },
+    {
+      "image": "images/28.png",
+      "frames": 10,
+      "cn": "觉华岛 · 碧海",
+      "en": "JUEHUA ISLAND · BLUE WATERS",
+      "tone": "shadowCN",
+      "effect": "sea-top",
+      "seed": 10
+    },
+    {
+      "image": "images/29.png",
+      "frames": 10,
+      "cn": "兴城 · 海潮",
+      "en": "XINGCHENG · TIDES",
+      "tone": "ink",
+      "effect": "spray",
+      "seed": 28
+    },
+    {
+      "image": "images/30.png",
+      "frames": 12,
+      "cn": "东戴河 · 晚霞",
+      "en": "DONGDAIHE · SUNSET",
+      "tone": "inkGlow",
+      "effect": "dusk",
+      "seed": 31
+    },
+    {
+      "image": "images/31.png",
+      "frames": 14,
+      "cn": "飞天广场 · 夜色",
+      "en": "FEITIAN SQUARE · NIGHTFALL",
+      "tone": "ivoryEN",
+      "effect": "city-water",
+      "seed": 5
+    },
+    {
+      "image": "images/32.png",
+      "frames": 22,
+      "cn": "龙湾 · 灯海",
+      "en": "LONGWAN · SKY LANTERNS",
+      "tone": "ivory",
+      "effect": "lanterns",
+      "seed": 32,
+      "zoom": 0.025
+    },
+    {
+      "image": "images/33.png",
+      "frames": 38,
+      "cn": "这里是",
+      "en": "THIS IS",
+      "tone": "ivory",
+      "effect": "dawn",
+      "seed": 33,
+      "zoom": 0.017,
+      "role": "lead"
+    },
+    {
+      "image": "images/34.png",
+      "frames": 84,
+      "cn": "山海之间 · 葫芦岛",
+      "en": "BETWEEN MOUNTAINS AND SEA · HULUDAO",
+      "tone": "inkEN",
+      "effect": "coast-right",
+      "seed": 34,
+      "zoom": -0.051,
+      "role": "title"
+    }
+  ]
+}

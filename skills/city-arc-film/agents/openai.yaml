@@ -1,0 +1,4 @@
+interface:
+  display_name: "城市同弧宣传片"
+  short_description: "先看同弧短片逐镜选材、双语字幕和配色，再选试两张或全部出图，可自选配乐"
+  default_prompt: "用 $city-arc-film 按葫芦岛定稿的同弧风格先给我城市宣传片的逐镜选材、双语字幕和配色方案，等我选试两张或全部出图。"

@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>__TITLE__ · __COUNT__ 镜审图</title>
+<style>
+*{box-sizing:border-box}body{background:#0d191e;color:#eeeade;margin:0 auto;max-width:1900px;padding:0 3vw 48px;font:15px/1.55 -apple-system,"PingFang SC",sans-serif}h1,h2{font:normal 36px/1.3 "Kaiti SC",STKaiti,KaiTi,serif;margin:28px 0 8px;letter-spacing:.07em}p{color:#a0b6ba;margin:6px 0 14px}button,textarea,select{font:inherit;background:#172932;color:inherit;border:1px solid #38505b;padding:7px 14px;border-radius:7px;cursor:pointer}button:hover,button.active{border-color:#e2b976;color:#ffdc9d}nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{position:sticky;top:0;background:#0d191ef7;padding:12px 0;z-index:2;margin-bottom:8px;border-bottom:1px solid #32454b}.space{flex:1}#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 13px}.card{background:none;border:0;border-radius:0;padding:0;text-align:left;display:block}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:9px}.card:hover img{outline:2px solid #deb77d}b{color:#e3b37a;font-weight:500;letter-spacing:.06em}small{color:#8ad1c2}i{font-style:normal;color:#efc98e;font-size:13px}dialog{background:#0c161b;color:#f7ecd9;border:1px solid #405057;border-radius:10px;width:min(95vw,1520px);max-height:96dvh;padding:16px}dialog::backdrop{background:#030a0eee}#large{width:100%;height:min(64dvh,51vw);object-fit:contain;background:#03090b;margin:10px 0;display:block}textarea{cursor:text;width:100%;display:block;resize:vertical}#note{margin:10px 0 0}#title{font-size:20px}#msg{color:#acd1c8;font-size:14px}h2{font-size:24px;margin:0}#export{width:min(660px,95vw)}#result{margin:14px 0}footer{margin-top:28px;color:#93acb2}.primary{background:#edce9e;color:#12252c}.primary:hover{background:#ffdfb0;color:black}
+@media(max-width:1050px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:740px){h1{font-size:26px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}.card{font-size:13px}button,select{font-size:13px;padding:6px 9px}#title{font-size:16px}#msg{display:none}dialog{padding:10px}}
+</style>
+<h1>__TITLE__</h1><p>__COUNT__ 镜审图　·　从左到右按拟播顺序排列。点图放大，用 ← → 切换，按 Esc 返回。</p>
+<nav><select id="filter" aria-label="筛选画面"><option value="all">全部 __COUNT__ 镜</option><option value="rev">改稿</option><option value="unset">未标记</option><option value="marked">有批注</option></select>
+<span id="msg"></span><span class="space"></span><button id="report" class="primary">汇总意见</button></nav>
+<main id="grid"></main>
+<footer>镜号以本页为准。批注仅保存在当前浏览器，汇总后可复制到聊天中。</footer>
+<dialog id="viewer"><div class="row"><b id="no"></b><span id="title"></span><span class="space"></span><button id="prev">← 上一张</button><button id="next">下一张 →</button><button id="close">关闭</button></div>
+<img id="large" alt=""><div class="row" id="actions"><span>画面意见</span><button>保留</button><button>调整</button><button>重做</button><button>删掉</button><span class="space"></span><small id="count"></small></div><textarea id="note" rows="2" aria-label="具体意见" placeholder="写下想改的地方，也可以只选上面的意见。"></textarea></dialog>
+<dialog id="export"><h2>审图意见</h2><textarea id="result" rows="12" readonly></textarea><div class="row"><button id="copy" class="primary">复制意见</button><button id="save">保存文本</button><span class="space"></span><button id="back">返回</button></div></dialog>
+<script>
+const pics=__PICTURES__,q=id=>document.getElementById(id),key='__KEY__',prefix='data:image/jpeg;base64,';
+let notes={},list=[],pos=0,storage=true;try{notes=JSON.parse(localStorage.getItem(key)||'{}')}catch{storage=false}
+const actions=[...q('actions').querySelectorAll('button')],has=p=>notes[p.key]?.status||notes[p.key]?.note?.trim()
+function render(){
+list=pics.filter(p=>({all:true,rev:p.revised,unset:!has(p),marked:has(p)})[q('filter').value])
+q('grid').replaceChildren();q('msg').textContent='已批注 '+pics.filter(has).length+' / __COUNT__'+(storage?'':' · 退出前请保存文本')
+list.forEach((p,j)=>{
+let card=document.createElement('button');card.className='card';
+card.innerHTML='<img alt="" loading="lazy"><span class="row"><b>'+p.n+'</b><span class="name"></span><span class="space"></span><small>'+(p.revised?'改稿':'')+'</small><i>'+(notes[p.key]?.status||(has(p)?'有备注':''))+'</i></span>'
+card.querySelector('.name').textContent=p.name;card.firstChild.alt=p.name;card.firstChild.src=prefix+p.thumb;card.onclick=()=>view(j);q('grid').append(card)
+})
+if(!list.length)q('grid').textContent='当前筛选下没有画面。'
+}
+function view(j){
+pos=(j+list.length)%list.length;const p=list[pos]
+q('no').textContent=p.n;q('title').textContent=p.name+'  '+p.en;q('large').src=prefix+p.img;q('large').alt=p.name;q('note').value=notes[p.key]?.note||''
+q('count').textContent=(pos+1)+' / '+list.length;highlight()
+if(!q('viewer').open)q('viewer').showModal()
+}
+function highlight(){actions.forEach(a=>a.classList.toggle('active',notes[list[pos].key]?.status===a.textContent))}
+function change(s){const n=list[pos].key;notes[n]={status:s===undefined?notes[n]?.status:s===notes[n]?.status?'':s,note:q('note').value};try{localStorage.setItem(key,JSON.stringify(notes))}catch{storage=false}highlight()}
+actions.forEach(a=>a.onclick=()=>change(a.textContent));q('note').oninput=()=>change();q('prev').onclick=()=>view(pos-1);q('next').onclick=()=>view(pos+1);q('close').onclick=()=>q('viewer').close();q('viewer').onclose=render
+q('filter').onchange=render;document.onkeydown=e=>{if(q('viewer').open&&e.target!==q('note')){if(e.key==='ArrowLeft')view(pos-1);if(e.key==='ArrowRight')view(pos+1)}}
+q('report').onclick=()=>{q('copy').textContent='复制意见';q('result').value=pics.filter(has).map(p=>[p.n,p.name,notes[p.key].status,(notes[p.key].note||'').trim()].filter(Boolean).join('  ')).join('\n')||'暂时没有批注。';q('export').showModal()}
+q('back').onclick=()=>q('export').close()
+q('copy').onclick=async()=>{const f=q('result');f.select();try{await navigator.clipboard.writeText(f.value);q('copy').textContent='已复制'}catch{q('copy').textContent=document.execCommand('copy')?'已复制':'请手动复制选中文字'}}
+q('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+q('result').value],{type:'text/plain;charset=utf-8'}));a.download='逐镜审图意见.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+render()
+</script></html>
